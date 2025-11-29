@@ -26,7 +26,7 @@
  * - Windows: 'C:/xampp/htdocs' or 'C:/wamp64/www'
  * - Relative: dirname(__DIR__, 3) for standard plugin location
  */
-define('ELEMENTOR_MCP_WP_ROOT', 'C:\xampp\htdocs\wordpress');
+define('ELEMENTOR_MCP_WP_ROOT', 'C:\xampp\htdocs\wpc-new');
 
 /**
  * Auto-detect WordPress root (recommended for standard installations)
@@ -56,7 +56,7 @@ define('ELEMENTOR_MCP_WP_ROOT', 'C:\xampp\htdocs\wordpress');
  *
  * Default: 'info'
  */
-define('ELEMENTOR_MCP_LOG_LEVEL', 'info');
+define('ELEMENTOR_MCP_LOG_LEVEL', 'error');
 
 /**
  * Log File Path

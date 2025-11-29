@@ -121,9 +121,8 @@ class Get_Widget_Schema extends Base_Tool {
 				$schema['has_inner_wrapper'] = $widget->has_widget_inner_wrapper();
 			}
 
-			if ( method_exists( $widget, 'is_dynamic_content' ) ) {
-				$schema['is_dynamic_content'] = $widget->is_dynamic_content();
-			}
+			// Note: is_dynamic_content() is a protected method and cannot be called directly
+			// Skip this property as it requires reflection or internal access
 
 			return $this->success(
 				$schema,

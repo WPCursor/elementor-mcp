@@ -147,6 +147,19 @@ class MCP_Server {
     }
 
     /**
+     * Force initialize the server.
+     *
+     * Used to bypass the normal initialization flow when needed,
+     * particularly in HTTP mode where initialization is implicit.
+     *
+     * @since 1.1.0
+     */
+    public function force_initialize() {
+        $this->initialized = true;
+        $this->logger->info('Server force initialized for HTTP mode');
+    }
+
+    /**
      * Register a tool
      *
      * @param string $name Tool name
@@ -386,7 +399,7 @@ class MCP_Server {
 
         $this->logger->info("Client connected: {$this->client_info['name']} v{$this->client_info['version']}");
 
-        return [
+        $response = [
             'protocolVersion' => self::PROTOCOL_VERSION,
             'serverInfo' => [
                 'name' => self::SERVER_NAME,
@@ -394,6 +407,15 @@ class MCP_Server {
             ],
             'capabilities' => $this->capabilities,
         ];
+
+        // Add experimental capabilities for stateless transports (HTTP)
+        if ($this->transport->get_type() === 'http') {
+            $response['experimental_capabilities'] = [
+                'stateless' => true
+            ];
+        }
+
+        return $response;
     }
 
     /**

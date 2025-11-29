@@ -70,6 +70,9 @@ class Update_Elementor_Data extends Base_Tool {
 				'data'    => array(
 					'type'        => 'array',
 					'description' => 'The Elementor data to save as an array of elements',
+					'items'       => array(
+						'type' => 'object',
+					),
 				),
 			),
 			'required'   => array( 'post_id', 'data' ),
@@ -136,7 +139,8 @@ class Update_Elementor_Data extends Base_Tool {
 				);
 			}
 
-			$json_data = wp_json_encode( $data );
+			// Use JSON_UNESCAPED_UNICODE to preserve Unicode characters
+			$json_data = wp_json_encode( $data, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES );
 			if ( false === $json_data ) {
 				return $this->format_error(
 					'Failed to encode data as JSON',
@@ -197,14 +201,16 @@ class Update_Elementor_Data extends Base_Tool {
 	 * Validate elements array structure.
 	 *
 	 * Ensures elements array has basic valid structure.
+	 * Recursively validates nested elements.
 	 *
 	 * @since 1.0.0
 	 * @access protected
 	 *
 	 * @param array $elements Elements array to validate.
+	 * @param string $path Path to current element for error reporting.
 	 * @return true|\WP_Error True if valid, WP_Error otherwise.
 	 */
-	protected function validate_elements_array( $elements ) {
+	protected function validate_elements_array( $elements, $path = '' ) {
 		if ( ! is_array( $elements ) ) {
 			return new \WP_Error(
 				'invalid_elements',
@@ -213,10 +219,12 @@ class Update_Elementor_Data extends Base_Tool {
 		}
 
 		foreach ( $elements as $index => $element ) {
+			$current_path = $path ? "{$path}[{$index}]" : "index {$index}";
+
 			if ( ! is_array( $element ) ) {
 				return new \WP_Error(
 					'invalid_element',
-					sprintf( 'Element at index %d is not an array', $index )
+					sprintf( 'Element at %s is not an array', $current_path )
 				);
 			}
 
@@ -224,8 +232,27 @@ class Update_Elementor_Data extends Base_Tool {
 			if ( ! isset( $element['elType'] ) ) {
 				return new \WP_Error(
 					'missing_eltype',
-					sprintf( 'Element at index %d is missing elType property', $index )
+					sprintf( 'Element at %s is missing elType property', $current_path )
 				);
+			}
+
+			// Widget elements must have widgetType
+			if ( 'widget' === $element['elType'] && ! isset( $element['widgetType'] ) ) {
+				return new \WP_Error(
+					'missing_widget_type',
+					sprintf( 'Widget element at %s is missing widgetType property', $current_path )
+				);
+			}
+
+			// Recursively validate nested elements
+			if ( isset( $element['elements'] ) && is_array( $element['elements'] ) ) {
+				$nested_validation = $this->validate_elements_array(
+					$element['elements'],
+					$current_path
+				);
+				if ( is_wp_error( $nested_validation ) ) {
+					return $nested_validation;
+				}
 			}
 		}
 

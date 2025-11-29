@@ -72,6 +72,9 @@ class Save_Template extends Base_Tool {
 				'content'       => array(
 					'type'        => 'array',
 					'description' => 'Template content (Elementor elements array)',
+					'items'       => array(
+						'type' => 'object',
+					),
 					'default'     => array(),
 				),
 				'page_settings' => array(

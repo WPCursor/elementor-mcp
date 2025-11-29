@@ -275,7 +275,17 @@ class Tool_Manager {
 	 */
 	public function auto_discover_tools() {
 		$tools_dir = dirname( __FILE__ );
-		$subdirs = array( 'elementor', 'widgets', 'documents', 'templates', 'controls', 'settings' );
+
+		// Load traits first (they are dependencies for tools)
+		$traits_dir = $tools_dir . '/traits';
+		if ( is_dir( $traits_dir ) ) {
+			$trait_files = glob( $traits_dir . '/trait-*.php' );
+			foreach ( $trait_files as $trait_file ) {
+				require_once $trait_file;
+			}
+		}
+
+		$subdirs = array( 'elementor', 'widgets', 'documents', 'templates', 'controls', 'settings', 'pexels', 'rag' );
 
 		foreach ( $subdirs as $subdir ) {
 			$subdir_path = $tools_dir . '/' . $subdir;
@@ -355,7 +365,7 @@ class Tool_Manager {
 
 		// Build full class name with sub-namespace if needed
 		$base_namespace = __NAMESPACE__;
-		if ( ! empty( $subdir ) && $subdir !== 'elementor' ) {
+		if ( ! empty( $subdir ) ) {
 			// Convert subdirectory name to proper case for namespace
 			$namespace_part = ucfirst( $subdir );
 			$full_class_name = $base_namespace . '\\' . $namespace_part . '\\' . $class_name;

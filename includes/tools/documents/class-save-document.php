@@ -206,14 +206,16 @@ class Save_Document extends Base_Tool {
 	 * Validate elements structure.
 	 *
 	 * Ensures elements array has valid structure with required fields.
+	 * Recursively validates nested elements.
 	 *
 	 * @since 1.0.0
 	 * @access protected
 	 *
 	 * @param array $elements Elements array to validate.
+	 * @param string $path Path to current element for error reporting.
 	 * @return true|\WP_Error True if valid, WP_Error otherwise.
 	 */
-	protected function validate_elements_structure( $elements ) {
+	protected function validate_elements_structure( $elements, $path = '' ) {
 		if ( ! is_array( $elements ) ) {
 			return new \WP_Error(
 				'invalid_elements',
@@ -222,10 +224,12 @@ class Save_Document extends Base_Tool {
 		}
 
 		foreach ( $elements as $index => $element ) {
+			$current_path = $path ? "{$path}[{$index}]" : "index {$index}";
+
 			if ( ! is_array( $element ) ) {
 				return new \WP_Error(
 					'invalid_element',
-					sprintf( 'Element at index %d is not an array', $index )
+					sprintf( 'Element at %s is not an array', $current_path )
 				);
 			}
 
@@ -233,7 +237,7 @@ class Save_Document extends Base_Tool {
 			if ( ! isset( $element['elType'] ) ) {
 				return new \WP_Error(
 					'missing_eltype',
-					sprintf( 'Element at index %d is missing elType property', $index ),
+					sprintf( 'Element at %s is missing elType property', $current_path ),
 					array( 'element' => $element )
 				);
 			}
@@ -242,9 +246,20 @@ class Save_Document extends Base_Tool {
 			if ( 'widget' === $element['elType'] && ! isset( $element['widgetType'] ) ) {
 				return new \WP_Error(
 					'missing_widget_type',
-					sprintf( 'Widget element at index %d is missing widgetType property', $index ),
+					sprintf( 'Widget element at %s is missing widgetType property', $current_path ),
 					array( 'element' => $element )
 				);
+			}
+
+			// RECURSIVE: Validate nested elements
+			if ( isset( $element['elements'] ) && is_array( $element['elements'] ) ) {
+				$nested_validation = $this->validate_elements_structure(
+					$element['elements'],
+					$current_path
+				);
+				if ( is_wp_error( $nested_validation ) ) {
+					return $nested_validation;
+				}
 			}
 		}
 

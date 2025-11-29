@@ -67,6 +67,9 @@ class Import_Template extends Base_Tool {
 						'content'       => array(
 							'type'        => 'array',
 							'description' => 'Template elements array',
+							'items'       => array(
+								'type' => 'object',
+							),
 						),
 						'page_settings' => array(
 							'type'        => 'object',

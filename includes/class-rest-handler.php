@@ -46,6 +46,18 @@ class REST_Handler {
      * @return \WP_REST_Response
      */
     public static function handle_request($request) {
+        // Set CORS headers for MCP Inspector
+        header('Access-Control-Allow-Origin: *');
+        header('Access-Control-Allow-Methods: POST, GET, OPTIONS');
+        header('Access-Control-Allow-Headers: Content-Type, Authorization');
+        header('Access-Control-Allow-Credentials: false');
+
+        // Handle preflight requests
+        if ($_SERVER['REQUEST_METHOD'] === 'OPTIONS') {
+            http_response_code(204);
+            exit;
+        }
+
         try {
             // Set up admin user context for HTTP requests
             self::setup_user_context();
@@ -75,6 +87,9 @@ class REST_Handler {
             if (!class_exists('\ElementorMCP\MCP_Server')) {
                 require_once ELEMENTOR_MCP_PATH . 'includes/class-mcp-server.php';
             }
+            if (!class_exists('\ElementorMCP\Component_Factory')) {
+                require_once ELEMENTOR_MCP_PATH . 'includes/class-component-factory.php';
+            }
             if (!class_exists('\ElementorMCP\Tools\Tool_Manager')) {
                 require_once ELEMENTOR_MCP_PATH . 'includes/abstract-class-base-tool.php';
                 require_once ELEMENTOR_MCP_PATH . 'includes/tools/class-base-tool.php';
@@ -82,30 +97,73 @@ class REST_Handler {
                 require_once ELEMENTOR_MCP_PATH . 'includes/tools/class-tool-manager.php';
             }
 
-            // Create MCP server instance (stateless for HTTP)
-            $logger = new Logger([
-                'min_level' => Logger::LEVEL_INFO,
-                'file_logging' => true,
-                'log_file' => ELEMENTOR_MCP_PATH . 'logs/mcp-http.log',
-            ]);
+            // Load Transport Interface
+            if (!interface_exists('\ElementorMCP\Transport\Transport_Interface')) {
+                require_once ELEMENTOR_MCP_PATH . 'includes/transport/class-transport-interface.php';
+            }
 
-            $security = new Security([
-                'enforce_capabilities' => false,
-                'rate_limit_window' => 60,
-                'max_requests_per_window' => 100,
-            ]);
+            // Define HTTP mode constant
+            if (!\defined('ELEMENTOR_MCP_HTTP_MODE')) {
+                \define('ELEMENTOR_MCP_HTTP_MODE', true);
+            }
 
-            // Create a mock transport for HTTP (stateless)
-            $transport = new class {
-                public function send_message($message) {}
-                public function log($msg, $level = 'info') {}
+            // Use Component Factory for singleton instances (massive performance improvement)
+            $logger = Component_Factory::get_logger();
+            $security = Component_Factory::get_security();
+
+            // Create a mock transport for HTTP (implements Transport_Interface)
+            $transport = new class implements \ElementorMCP\Transport\Transport_Interface {
+                private $config = [];
+
+                public function get_type() {
+                    return 'http';
+                }
+
+                public function initialize() {
+                    // HTTP transport is always initialized
+                }
+
+                public function is_connected() {
+                    // HTTP is always connected in context of a request
+                    return true;
+                }
+
+                public function send_message($message) {
+                    // HTTP transport doesn't send messages, returns are handled differently
+                    return true;
+                }
+
+                public function receive_message() {
+                    // HTTP receives via REST request
+                    return null;
+                }
+
+                public function read_message() {
+                    // HTTP reads from request body
+                    return null;
+                }
+
+                public function shutdown() {
+                    // Nothing to shutdown for HTTP
+                }
+
+                public function get_config($key, $default = null) {
+                    return $this->config[$key] ?? $default;
+                }
+
+                public function set_config($key, $value) {
+                    $this->config[$key] = $value;
+                }
+
+                public function log($msg, $level = 'info') {
+                    // Optional logging
+                }
             };
 
             $server = new MCP_Server($transport, $logger, $security);
 
-            // Initialize tool manager and register tools
-            $tool_manager = new Tools\Tool_Manager();
-            $tool_manager->auto_discover_tools();
+            // Use cached tool manager from Component Factory (avoids expensive auto-discovery)
+            $tool_manager = Component_Factory::get_tool_manager();
 
             $tools = $tool_manager->get_all_tools();
             foreach ($tools as $tool_name => $tool_instance) {
@@ -140,11 +198,8 @@ class REST_Handler {
         // For HTTP transport, automatically initialize the server
         // since it's stateless and each request is independent
         if (!$server->is_initialized() && isset($message['method']) && $message['method'] !== 'initialize') {
-            // Force initialize the server for HTTP requests
-            $reflection = new \ReflectionClass($server);
-            $property = $reflection->getProperty('initialized');
-            $property->setAccessible(true);
-            $property->setValue($server, true);
+            // Use the new force_initialize method instead of reflection
+            $server->force_initialize();
         }
 
         // Use reflection to call private handle_message method
@@ -162,6 +217,11 @@ class REST_Handler {
      * @return \WP_REST_Response
      */
     public static function get_status($request) {
+        // Set CORS headers
+        header('Access-Control-Allow-Origin: *');
+        header('Access-Control-Allow-Methods: GET, OPTIONS');
+        header('Access-Control-Allow-Headers: Content-Type');
+
         return new \WP_REST_Response([
             'status' => 'active',
             'version' => ELEMENTOR_MCP_VERSION,
