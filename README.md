@@ -43,6 +43,11 @@ cd elementor-mcp
 composer install
 ```
 
+### 3. Claude Code Installation
+
+```bash
+claude mcp add wpcursor-elementor --transport http https://your-wpsite.com/wp-json/elementor-mcp/v1/rpc
+```
 Then activate through WordPress admin.
 
 ## Configuration
