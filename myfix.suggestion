@@ -1,0 +1,82 @@
+The Issue
+
+  When using columns: [25, 25, 25, 25] or similar, the MCP created:
+
+  Parent container:
+    - flex_direction: row
+    - flex_wrap: wrap  ← Problem #1
+    - gap: 25px
+
+  Child containers:
+    - width: 25%  ← Problem #2
+
+  Why it broke: 4 columns × 25% = 100%, BUT with 3 gaps × 25px = 75px extra. Total exceeds 100%, so items wrap to the next line.
+
+  ---
+  Recommended MCP Improvements
+
+  1. Auto-calculate widths accounting for gaps
+
+  When columns and gap are specified, calculate proper widths:
+
+  // Instead of: width = 25%
+  // Use: width = calc(25% - (gap * 3 / 4))
+  // Or simpler: width = 23% (leaving room for gaps)
+
+  2. Default flex_wrap: nowrap for columns
+
+  When user specifies columns, they expect a row layout. Wrapping should be opt-in:
+
+  // Current default
+  'flex_wrap' => 'wrap'
+
+  // Better default for columns
+  'flex_wrap' => 'nowrap'
+
+  3. Use flex-grow instead of fixed percentages
+
+  More robust approach that handles gaps automatically:
+
+  // Instead of width: 25%
+  'flex_grow' => 1,
+  'flex_basis' => 0,
+  'flex_shrink' => 1
+
+  4. Add explicit wrap parameter
+
+  Let users opt-in to wrapping:
+
+  "columns": [25, 25, 25, 25],
+  "wrap": true,  // Only then enable wrap
+
+  5. Add responsive breakpoint defaults
+
+  Automatically add tablet/mobile settings:
+
+  'width_tablet' => ['size' => 48, 'unit' => '%'],
+  'width_mobile' => ['size' => 100, 'unit' => '%'],
+
+  ---
+  Quick Fix Example
+
+  In your column-building logic:
+
+  // When creating child containers from columns array:
+  $num_columns = count($columns);
+  $total_gap = ($num_columns - 1) * $gap_size;
+  $available_width = 100; // percent
+
+  foreach ($columns as $index => $col_percent) {
+      // Reduce each column proportionally to account for gaps
+      $adjusted_width = $col_percent - ($total_gap / $num_columns / 100 * $col_percent);
+
+      $child_settings['width'] = [
+          'size' => floor($adjusted_width),
+          'unit' => '%'
+      ];
+  }
+
+  // And set parent to nowrap by default
+  $parent_settings['flex_wrap'] = 'nowrap';
+
+  This would prevent the issue I encountered without requiring manual fixes.

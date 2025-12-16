@@ -1,0 +1,412 @@
+> create a beautiful landing page for a umrah and hajj visa services for Pakistna
+
+● I'll create a beautiful landing page for Umrah and Hajj visa services. Let me start by setting up the page and building out the sections.
+
+● wpcursor-elementor - create_elementor_page (MCP)(title: "Umrah & Hajj Visa Services Pakistan", content_type: "page",
+                                                  status: "draft")
+  ⎿  {
+         "success": true,
+         "data": {
+     … +11 lines (ctrl+o to expand)
+
+● wpcursor-elementor - create_container (MCP)(layout: "flex", direction: "column", justify: "center", align: "center", width: "full",
+                                             min_height: {"size":90,"unit":"vh"}, gap: {"size":20,"unit":"px"}, padding:
+                                             {"top":60,"right":30,"bottom":60,"left":30,"unit":"px"}, background: {"type":"gradient"},
+                                             settings: {"background_background":"gradient","background_color":"#0a4d3c","background_col
+                                             or_b":"#1a6b4a","background_gradient_type":"linear","background_gradient_angle":{"size":13
+                                             5,"unit":"deg"}}, widgets: [{"widget_type":"heading","settings":{"title":"Your Journey to
+                                             the Holy Land Starts
+                                             Here","align":"center","title_color":"#FFFFFF","typography_typography":"custom","typograph
+                                             y_font_size":{"size":52,"unit":"px"},"typography_font_weight":"700","typography_line_heigh
+                                             t":{"size":1.2,"unit":"em"}}},{"widget_type":"heading","settings":{"title":"Trusted Umrah
+                                             & Hajj Visa Services for Pakistan","align":"center","header_size":"h2","title_color":"#d4a
+                                             f37","typography_typography":"custom","typography_font_size":{"size":28,"unit":"px"},"typo
+                                             graphy_font_weight":"500"}},{"widget_type":"text-editor","settings":{"editor":"<p
+                                             style=\"text-align: center; color: #ffffff; font-size: 18px;\">We provide fast, reliable,
+                                             and hassle-free visa processing for your sacred pilgrimage. Over 15 years of experience
+                                             serving thousands of pilgrims from
+                                             Pakistan.</p>","align":"center"}},{"widget_type":"button","settings":{"text":"Get Your
+                                             Visa Today","align":"center","button_type":"default","size":"lg","background_color":"#d4af
+                                             37","button_text_color":"#0a4d3c","border_radius":{"size":30,"unit":"px"},"typography_typo
+                                             graphy":"custom","typography_font_weight":"600","button_padding":{"top":"18","right":"45",
+                                             "bottom":"18","left":"45","unit":"px","isLinked":false}}}])
+  ⎿  {
+         "success": true,
+         "data": {
+     … +125 lines (ctrl+o to expand)
+
+● wpcursor-elementor - elementor_add_section_to_page (MCP)(post_id: 2222, section: {"id":"fad490a7","elType":"container","settings":{"f
+                                                          lex_direction":"column","flex_justify_content":"center","flex_align_items":"c
+                                                          enter","flex_wrap":"nowrap","flex_gap":{"size":20,"unit":"px","isLinked":true
+                                                          },"content_width":"full","min_height":{"size":90,"unit":"vh"},"background_bac
+                                                          kground":"gradient","padding":{"top":"60","right":"30","bottom":"60","left":"
+                                                          30","unit":"px","isLinked":false},"background_color":"#0a4d3c","background_co
+                                                          lor_b":"#1a6b4a","background_gradient_type":"linear","background_gradient_ang
+                                                          le":{"size":135,"unit":"deg"}},"elements":[{"id":"f09774b8","elType":"widget"
+                                                          ,"widgetType":"heading","settings":{"title":"Your Journey to the Holy Land
+                                                          Starts Here","align":"center","title_color":"#FFFFFF","typography_typography"
+                                                          :"custom","typography_font_size":{"size":52,"unit":"px"},"typography_font_wei
+                                                          ght":"700","typography_line_height":{"size":1.2,"unit":"em"}},"elements":[]},
+                                                          {"id":"c83ebcd4","elType":"widget","widgetType":"heading","settings":{"title"
+                                                          :"Trusted Umrah & Hajj Visa Services for
+                                                          Pakistan","align":"center","header_size":"h2","title_color":"#d4af37","typogr
+                                                          aphy_typography":"custom","typography_font_size":{"size":28,"unit":"px"},"typ
+                                                          ography_font_weight":"500"},"elements":[]},{"id":"498603ae","elType":"widget"
+                                                          ,"widgetType":"text-editor","settings":{"editor":"<p style=\"text-align:
+                                                          center; color: #ffffff; font-size: 18px;\">We provide fast, reliable, and
+                                                          hassle-free visa processing for your sacred pilgrimage. Over 15 years of
+                                                          experience serving thousands of pilgrims from
+                                                          Pakistan.</p>","align":"center"},"elements":[]},{"id":"050fda0c","elType":"wi
+                                                          dget","widgetType":"button","settings":{"text":"Get Your Visa
+                                                          Today","align":"center","button_type":"default","size":"lg","background_color
+                                                          ":"#d4af37","button_text_color":"#0a4d3c","border_radius":{"size":30,"unit":"
+                                                          px"},"typography_typography":"custom","typography_font_weight":"600","button_
+                                                          padding":{"top":"18","right":"45","bottom":"18","left":"45","unit":"px","isLi
+                                                          nked":false}},"elements":[]}]}, position: -1)
+  ⎿  {
+         "success": true,
+         "data": {
+     … +127 lines (ctrl+o to expand)
+
+● Now let me create the services section with Umrah and Hajj visa packages.
+
+● wpcursor-elementor - create_container (MCP)(layout: "flex", direction: "column", justify: "flex-start", align: "center", width:
+                                             "boxed", gap: {"size":40,"unit":"px"}, padding:
+                                             {"top":80,"right":30,"bottom":80,"left":30,"unit":"px"}, background:
+                                             {"type":"classic","color":"#f8f9fa"}, settings:
+                                             {"background_background":"classic","background_color":"#f8f9fa","content_width":"full"},
+                                             widgets: [{"widget_type":"heading","settings":{"title":"Our Visa
+                                             Services","align":"center","title_color":"#0a4d3c","typography_typography":"custom","typog
+                                             raphy_font_size":{"size":42,"unit":"px"},"typography_font_weight":"700"}},{"widget_type":"
+                                             text-editor","settings":{"editor":"<p style=\"text-align: center; color: #666666;
+                                             font-size: 18px; max-width: 600px; margin: 0 auto;\">Choose from our comprehensive visa
+                                             packages designed to make your pilgrimage smooth and worry-free.</p>","align":"center"}}])
+  ⎿  {
+         "success": true,
+         "data": {
+     … +64 lines (ctrl+o to expand)
+
+● wpcursor-elementor - elementor_add_section_to_page (MCP)(post_id: 2222, section: {"id":"1f0361ee","elType":"container","settings":{"f
+                                                          lex_direction":"column","flex_justify_content":"flex-start","flex_align_items
+                                                          ":"center","flex_wrap":"nowrap","flex_gap":{"size":40,"unit":"px","isLinked":
+                                                          true},"content_width":"full","background_background":"classic","background_co
+                                                          lor":"#f8f9fa","padding":{"top":"80","right":"30","bottom":"80","left":"30","
+                                                          unit":"px","isLinked":false}},"elements":[{"id":"741f7e61","elType":"widget",
+                                                          "widgetType":"heading","settings":{"title":"Our Visa
+                                                          Services","align":"center","title_color":"#0a4d3c","typography_typography":"c
+                                                          ustom","typography_font_size":{"size":42,"unit":"px"},"typography_font_weight
+                                                          ":"700"},"elements":[]},{"id":"1d0af4d2","elType":"widget","widgetType":"text
+                                                          -editor","settings":{"editor":"<p style=\"text-align: center; color: #666666;
+                                                           font-size: 18px; max-width: 600px; margin: 0 auto;\">Choose from our
+                                                          comprehensive visa packages designed to make your pilgrimage smooth and
+                                                          worry-free.</p>","align":"center"},"elements":[]}]}, position: -1)
+  ⎿  {
+         "success": true,
+         "data": {
+     … +66 lines (ctrl+o to expand)
+
+● Now let me add the service cards container with Umrah and Hajj visa packages.
+
+● wpcursor-elementor - elementor_element (MCP)(action: "add", post_id: 2222, parent_id: "1f0361ee", position: -1, element:
+                                              {"elType":"container","settings":{"flex_direction":"row","flex_justify_content":"center",
+                                              "flex_align_items":"stretch","flex_wrap":"wrap","flex_gap":{"size":30,"unit":"px"},"conte
+                                              nt_width":"boxed","padding":{"top":"20","right":"0","bottom":"20","left":"0","unit":"px",
+                                              "isLinked":false}},"elements":[{"elType":"container","settings":{"flex_direction":"column
+                                              ","flex_justify_content":"flex-start","flex_align_items":"center","background_background"
+                                              :"classic","background_color":"#ffffff","border_radius":{"size":15,"unit":"px"},"box_shad
+                                              ow_box_shadow_type":"yes","box_shadow_box_shadow":{"horizontal":0,"vertical":10,"blur":40
+                                              ,"spread":0,"color":"rgba(0,0,0,0.1)"},"padding":{"top":"40","right":"30","bottom":"40","
+                                              left":"30","unit":"px","isLinked":false},"flex_gap":{"size":15,"unit":"px"},"width":{"siz
+                                              e":350,"unit":"px"}},"elements":[{"elType":"widget","widgetType":"icon","settings":{"sele
+                                              cted_icon":{"value":"fas fa-kaaba","library":"fa-solid"},"primary_color":"#d4af37","icon_
+                                              size":{"size":60,"unit":"px"},"align":"center"}},{"elType":"widget","widgetType":"heading
+                                              ","settings":{"title":"Umrah
+                                              Visa","align":"center","header_size":"h3","title_color":"#0a4d3c","typography_typography"
+                                              :"custom","typography_font_size":{"size":28,"unit":"px"},"typography_font_weight":"600"}}
+                                              ,{"elType":"widget","widgetType":"text-editor","settings":{"editor":"<ul
+                                              style=\"text-align: left; color: #666; line-height: 2;\"><li>Fast processing (7-10
+                                              days)</li><li>All documentation assistance</li><li>Hotel booking support</li><li>Flight
+                                              coordination</li><li>24/7 customer support</li></ul>","align":"center"}},{"elType":"widge
+                                              t","widgetType":"heading","settings":{"title":"Starting from PKR
+                                              45,000","align":"center","header_size":"h4","title_color":"#d4af37","typography_typograph
+                                              y":"custom","typography_font_size":{"size":20,"unit":"px"},"typography_font_weight":"700"
+                                              }},{"elType":"widget","widgetType":"button","settings":{"text":"Apply
+                                              Now","align":"center","size":"md","background_color":"#0a4d3c","button_text_color":"#ffff
+                                              ff","border_radius":{"size":25,"unit":"px"},"button_padding":{"top":"12","right":"35","bo
+                                              ttom":"12","left":"35","unit":"px","isLinked":false}}}]},{"elType":"container","settings"
+                                              :{"flex_direction":"column","flex_justify_content":"flex-start","flex_align_items":"cente
+                                              r","background_background":"classic","background_color":"#0a4d3c","border_radius":{"size"
+                                              :15,"unit":"px"},"box_shadow_box_shadow_type":"yes","box_shadow_box_shadow":{"horizontal"
+                                              :0,"vertical":10,"blur":40,"spread":0,"color":"rgba(0,0,0,0.2)"},"padding":{"top":"40","r
+                                              ight":"30","bottom":"40","left":"30","unit":"px","isLinked":false},"flex_gap":{"size":15,
+                                              "unit":"px"},"width":{"size":350,"unit":"px"}},"elements":[{"elType":"widget","widgetType
+                                              ":"icon","settings":{"selected_icon":{"value":"fas fa-mosque","library":"fa-solid"},"prim
+                                              ary_color":"#d4af37","icon_size":{"size":60,"unit":"px"},"align":"center"}},{"elType":"wi
+                                              dget","widgetType":"heading","settings":{"title":"Hajj
+                                              Visa","align":"center","header_size":"h3","title_color":"#ffffff","typography_typography"
+                                              :"custom","typography_font_size":{"size":28,"unit":"px"},"typography_font_weight":"600"}}
+                                              ,{"elType":"widget","widgetType":"text-editor","settings":{"editor":"<ul
+                                              style=\"text-align: left; color: #ffffff; line-height: 2;\"><li>Complete Hajj
+                                              package</li><li>Government quota allocation</li><li>Makkah & Madinah
+                                              hotels</li><li>Transportation included</li><li>Guided religious tours</li></ul>","align":
+                                              "center"}},{"elType":"widget","widgetType":"heading","settings":{"title":"Starting from
+                                              PKR 850,000","align":"center","header_size":"h4","title_color":"#d4af37","typography_typo
+                                              graphy":"custom","typography_font_size":{"size":20,"unit":"px"},"typography_font_weight":
+                                              "700"}},{"elType":"widget","widgetType":"button","settings":{"text":"Reserve Your
+                                              Spot","align":"center","size":"md","background_color":"#d4af37","button_text_color":"#0a4
+                                              d3c","border_radius":{"size":25,"unit":"px"},"button_padding":{"top":"12","right":"35","b
+                                              ottom":"12","left":"35","unit":"px","isLinked":false}}}]}]})
+  ⎿  {
+         "success": true,
+         "data": {
+     … +276 lines (ctrl+o to expand)
+
+● Now let me add the "Why Choose Us" section.
+
+● wpcursor-elementor - elementor_add_section_to_page (MCP)(post_id: 2222, section: {"elType":"container","settings":{"flex_direction":"
+                                                          column","flex_justify_content":"flex-start","flex_align_items":"center","flex
+                                                          _wrap":"nowrap","flex_gap":{"size":50,"unit":"px"},"content_width":"full","ba
+                                                          ckground_background":"classic","background_color":"#ffffff","padding":{"top":
+                                                          "80","right":"30","bottom":"80","left":"30","unit":"px","isLinked":false}},"e
+                                                          lements":[{"elType":"widget","widgetType":"heading","settings":{"title":"Why
+                                                          Choose Us?","align":"center","title_color":"#0a4d3c","typography_typography":
+                                                          "custom","typography_font_size":{"size":42,"unit":"px"},"typography_font_weig
+                                                          ht":"700"}},{"elType":"container","settings":{"flex_direction":"row","flex_ju
+                                                          stify_content":"center","flex_align_items":"stretch","flex_wrap":"wrap","flex
+                                                          _gap":{"size":30,"unit":"px"},"content_width":"boxed"},"elements":[{"elType":
+                                                          "container","settings":{"flex_direction":"column","flex_align_items":"center"
+                                                          ,"flex_gap":{"size":15,"unit":"px"},"width":{"size":280,"unit":"px"},"padding
+                                                          ":{"top":"30","right":"20","bottom":"30","left":"20","unit":"px","isLinked":f
+                                                          alse}},"elements":[{"elType":"widget","widgetType":"icon","settings":{"select
+                                                          ed_icon":{"value":"fas fa-certificate","library":"fa-solid"},"primary_color":
+                                                          "#d4af37","icon_size":{"size":50,"unit":"px"},"align":"center"}},{"elType":"w
+                                                          idget","widgetType":"heading","settings":{"title":"Licensed &
+                                                          Certified","align":"center","header_size":"h4","title_color":"#0a4d3c","typog
+                                                          raphy_typography":"custom","typography_font_size":{"size":20,"unit":"px"},"ty
+                                                          pography_font_weight":"600"}},{"elType":"widget","widgetType":"text-editor","
+                                                          settings":{"editor":"<p style=\"text-align: center; color: #666;\">Government
+                                                           approved and registered with Ministry of Religious
+                                                          Affairs</p>","align":"center"}}]},{"elType":"container","settings":{"flex_dir
+                                                          ection":"column","flex_align_items":"center","flex_gap":{"size":15,"unit":"px
+                                                          "},"width":{"size":280,"unit":"px"},"padding":{"top":"30","right":"20","botto
+                                                          m":"30","left":"20","unit":"px","isLinked":false}},"elements":[{"elType":"wid
+                                                          get","widgetType":"icon","settings":{"selected_icon":{"value":"fas
+                                                          fa-users","library":"fa-solid"},"primary_color":"#d4af37","icon_size":{"size"
+                                                          :50,"unit":"px"},"align":"center"}},{"elType":"widget","widgetType":"heading"
+                                                          ,"settings":{"title":"50,000+ Pilgrims","align":"center","header_size":"h4","
+                                                          title_color":"#0a4d3c","typography_typography":"custom","typography_font_size
+                                                          ":{"size":20,"unit":"px"},"typography_font_weight":"600"}},{"elType":"widget"
+                                                          ,"widgetType":"text-editor","settings":{"editor":"<p style=\"text-align:
+                                                          center; color: #666;\">Successfully served over 50,000 satisfied pilgrims
+                                                          from Pakistan</p>","align":"center"}}]},{"elType":"container","settings":{"fl
+                                                          ex_direction":"column","flex_align_items":"center","flex_gap":{"size":15,"uni
+                                                          t":"px"},"width":{"size":280,"unit":"px"},"padding":{"top":"30","right":"20",
+                                                          "bottom":"30","left":"20","unit":"px","isLinked":false}},"elements":[{"elType
+                                                          ":"widget","widgetType":"icon","settings":{"selected_icon":{"value":"fas
+                                                          fa-headset","library":"fa-solid"},"primary_color":"#d4af37","icon_size":{"siz
+                                                          e":50,"unit":"px"},"align":"center"}},{"elType":"widget","widgetType":"headin
+                                                          g","settings":{"title":"24/7 Support","align":"center","header_size":"h4","ti
+                                                          tle_color":"#0a4d3c","typography_typography":"custom","typography_font_size":
+                                                          {"size":20,"unit":"px"},"typography_font_weight":"600"}},{"elType":"widget","
+                                                          widgetType":"text-editor","settings":{"editor":"<p style=\"text-align:
+                                                          center; color: #666;\">Round-the-clock assistance before, during, and after
+                                                          your journey</p>","align":"center"}}]},{"elType":"container","settings":{"fle
+                                                          x_direction":"column","flex_align_items":"center","flex_gap":{"size":15,"unit
+                                                          ":"px"},"width":{"size":280,"unit":"px"},"padding":{"top":"30","right":"20","
+                                                          bottom":"30","left":"20","unit":"px","isLinked":false}},"elements":[{"elType"
+                                                          :"widget","widgetType":"icon","settings":{"selected_icon":{"value":"fas
+                                                          fa-bolt","library":"fa-solid"},"primary_color":"#d4af37","icon_size":{"size":
+                                                          50,"unit":"px"},"align":"center"}},{"elType":"widget","widgetType":"heading",
+                                                          "settings":{"title":"Fast Processing","align":"center","header_size":"h4","ti
+                                                          tle_color":"#0a4d3c","typography_typography":"custom","typography_font_size":
+                                                          {"size":20,"unit":"px"},"typography_font_weight":"600"}},{"elType":"widget","
+                                                          widgetType":"text-editor","settings":{"editor":"<p style=\"text-align:
+                                                          center; color: #666;\">Quick visa processing with transparent status
+                                                          tracking</p>","align":"center"}}]}]}]}, position: -1)
+  ⎿  {
+         "success": true,
+         "data": {
+     … +363 lines (ctrl+o to expand)
+
+● Now let me add the process steps section.
+
+● wpcursor-elementor - elementor_add_section_to_page (MCP)(post_id: 2222, section: {"elType":"container","settings":{"flex_direction":"
+                                                          column","flex_justify_content":"flex-start","flex_align_items":"center","flex
+                                                          _wrap":"nowrap","flex_gap":{"size":50,"unit":"px"},"content_width":"full","ba
+                                                          ckground_background":"classic","background_color":"#0a4d3c","padding":{"top":
+                                                          "80","right":"30","bottom":"80","left":"30","unit":"px","isLinked":false}},"e
+                                                          lements":[{"elType":"widget","widgetType":"heading","settings":{"title":"How
+                                                          It
+                                                          Works","align":"center","title_color":"#ffffff","typography_typography":"cust
+                                                          om","typography_font_size":{"size":42,"unit":"px"},"typography_font_weight":"
+                                                          700"}},{"elType":"widget","widgetType":"text-editor","settings":{"editor":"<p
+                                                           style=\"text-align: center; color: #d4af37; font-size: 18px;\">Simple 4-step
+                                                           process to get your visa</p>","align":"center"}},{"elType":"container","sett
+                                                          ings":{"flex_direction":"row","flex_justify_content":"center","flex_align_ite
+                                                          ms":"flex-start","flex_wrap":"wrap","flex_gap":{"size":20,"unit":"px"},"conte
+                                                          nt_width":"boxed"},"elements":[{"elType":"container","settings":{"flex_direct
+                                                          ion":"column","flex_align_items":"center","flex_gap":{"size":15,"unit":"px"},
+                                                          "width":{"size":250,"unit":"px"},"padding":{"top":"25","right":"20","bottom":
+                                                          "25","left":"20","unit":"px","isLinked":false}},"elements":[{"elType":"widget
+                                                          ","widgetType":"heading","settings":{"title":"1","align":"center","title_colo
+                                                          r":"#d4af37","typography_typography":"custom","typography_font_size":{"size":
+                                                          48,"unit":"px"},"typography_font_weight":"700"}},{"elType":"widget","widgetTy
+                                                          pe":"heading","settings":{"title":"Submit Documents","align":"center","header
+                                                          _size":"h4","title_color":"#ffffff","typography_typography":"custom","typogra
+                                                          phy_font_size":{"size":18,"unit":"px"},"typography_font_weight":"600"}},{"elT
+                                                          ype":"widget","widgetType":"text-editor","settings":{"editor":"<p
+                                                          style=\"text-align: center; color: rgba(255,255,255,0.8); font-size:
+                                                          14px;\">Passport, photos, and application
+                                                          form</p>","align":"center"}}]},{"elType":"container","settings":{"flex_direct
+                                                          ion":"column","flex_align_items":"center","flex_gap":{"size":15,"unit":"px"},
+                                                          "width":{"size":250,"unit":"px"},"padding":{"top":"25","right":"20","bottom":
+                                                          "25","left":"20","unit":"px","isLinked":false}},"elements":[{"elType":"widget
+                                                          ","widgetType":"heading","settings":{"title":"2","align":"center","title_colo
+                                                          r":"#d4af37","typography_typography":"custom","typography_font_size":{"size":
+                                                          48,"unit":"px"},"typography_font_weight":"700"}},{"elType":"widget","widgetTy
+                                                          pe":"heading","settings":{"title":"Verification","align":"center","header_siz
+                                                          e":"h4","title_color":"#ffffff","typography_typography":"custom","typography_
+                                                          font_size":{"size":18,"unit":"px"},"typography_font_weight":"600"}},{"elType"
+                                                          :"widget","widgetType":"text-editor","settings":{"editor":"<p
+                                                          style=\"text-align: center; color: rgba(255,255,255,0.8); font-size:
+                                                          14px;\">We verify and process your
+                                                          application</p>","align":"center"}}]},{"elType":"container","settings":{"flex
+                                                          _direction":"column","flex_align_items":"center","flex_gap":{"size":15,"unit"
+                                                          :"px"},"width":{"size":250,"unit":"px"},"padding":{"top":"25","right":"20","b
+                                                          ottom":"25","left":"20","unit":"px","isLinked":false}},"elements":[{"elType":
+                                                          "widget","widgetType":"heading","settings":{"title":"3","align":"center","tit
+                                                          le_color":"#d4af37","typography_typography":"custom","typography_font_size":{
+                                                          "size":48,"unit":"px"},"typography_font_weight":"700"}},{"elType":"widget","w
+                                                          idgetType":"heading","settings":{"title":"Embassy Submission","align":"center
+                                                          ","header_size":"h4","title_color":"#ffffff","typography_typography":"custom"
+                                                          ,"typography_font_size":{"size":18,"unit":"px"},"typography_font_weight":"600
+                                                          "}},{"elType":"widget","widgetType":"text-editor","settings":{"editor":"<p
+                                                          style=\"text-align: center; color: rgba(255,255,255,0.8); font-size:
+                                                          14px;\">Application sent to Saudi Embassy</p>","align":"center"}}]},{"elType"
+                                                          :"container","settings":{"flex_direction":"column","flex_align_items":"center
+                                                          ","flex_gap":{"size":15,"unit":"px"},"width":{"size":250,"unit":"px"},"paddin
+                                                          g":{"top":"25","right":"20","bottom":"25","left":"20","unit":"px","isLinked":
+                                                          false}},"elements":[{"elType":"widget","widgetType":"heading","settings":{"ti
+                                                          tle":"4","align":"center","title_color":"#d4af37","typography_typography":"cu
+                                                          stom","typography_font_size":{"size":48,"unit":"px"},"typography_font_weight"
+                                                          :"700"}},{"elType":"widget","widgetType":"heading","settings":{"title":"Visa
+                                                          Delivered","align":"center","header_size":"h4","title_color":"#ffffff","typog
+                                                          raphy_typography":"custom","typography_font_size":{"size":18,"unit":"px"},"ty
+                                                          pography_font_weight":"600"}},{"elType":"widget","widgetType":"text-editor","
+                                                          settings":{"editor":"<p style=\"text-align: center; color:
+                                                          rgba(255,255,255,0.8); font-size: 14px;\">Receive your visa at your
+                                                          doorstep</p>","align":"center"}}]}]}]}, position: -1)
+  ⎿  {
+         "success": true,
+         "data": {
+     … +370 lines (ctrl+o to expand)
+
+● Now let me add the contact and CTA section.
+
+● wpcursor-elementor - elementor_add_section_to_page (MCP)(post_id: 2222, section:
+                                                          {"elType":"container","settings":{"flex_direction":"column","flex_justify_con
+                                                          tent":"flex-start","flex_align_items":"center","flex_wrap":"nowrap","flex_gap
+                                                          ":{"size":40,"unit":"px"},"content_width":"full","background_background":"cla
+                                                          ssic","background_color":"#f8f9fa","padding":{"top":"80","right":"30","bottom
+                                                          ":"80","left":"30","unit":"px","isLinked":false}},"elements":[{"elType":"widg
+                                                          et","widgetType":"heading","settings":{"title":"Contact Us
+                                                          Today","align":"center","title_color":"#0a4d3c","typography_typography":"cust
+                                                          om","typography_font_size":{"size":42,"unit":"px"},"typography_font_weight":"
+                                                          700"}},{"elType":"widget","widgetType":"text-editor","settings":{"editor":"<p
+                                                           style=\"text-align: center; color: #666666; font-size: 18px;\">Get in touch
+                                                          with our expert team for a free consultation</p>","align":"center"}},{"elType
+                                                          ":"container","settings":{"flex_direction":"row","flex_justify_content":"cent
+                                                          er","flex_align_items":"stretch","flex_wrap":"wrap","flex_gap":{"size":40,"un
+                                                          it":"px"},"content_width":"boxed"},"elements":[{"elType":"container","setting
+                                                          s":{"flex_direction":"column","flex_align_items":"center","flex_gap":{"size":
+                                                          10,"unit":"px"},"background_background":"classic","background_color":"#ffffff
+                                                          ","border_radius":{"size":10,"unit":"px"},"box_shadow_box_shadow_type":"yes",
+                                                          "box_shadow_box_shadow":{"horizontal":0,"vertical":5,"blur":20,"spread":0,"co
+                                                          lor":"rgba(0,0,0,0.08)"},"padding":{"top":"30","right":"40","bottom":"30","le
+                                                          ft":"40","unit":"px","isLinked":false}},"elements":[{"elType":"widget","widge
+                                                          tType":"icon","settings":{"selected_icon":{"value":"fas
+                                                          fa-phone-alt","library":"fa-solid"},"primary_color":"#d4af37","icon_size":{"s
+                                                          ize":35,"unit":"px"},"align":"center"}},{"elType":"widget","widgetType":"head
+                                                          ing","settings":{"title":"Call Us","align":"center","header_size":"h4","title
+                                                          _color":"#0a4d3c","typography_typography":"custom","typography_font_size":{"s
+                                                          ize":18,"unit":"px"},"typography_font_weight":"600"}},{"elType":"widget","wid
+                                                          getType":"text-editor","settings":{"editor":"<p style=\"text-align: center;
+                                                          color: #666;\">+92 300 1234567<br>+92 42
+                                                          35761234</p>","align":"center"}}]},{"elType":"container","settings":{"flex_di
+                                                          rection":"column","flex_align_items":"center","flex_gap":{"size":10,"unit":"p
+                                                          x"},"background_background":"classic","background_color":"#ffffff","border_ra
+                                                          dius":{"size":10,"unit":"px"},"box_shadow_box_shadow_type":"yes","box_shadow_
+                                                          box_shadow":{"horizontal":0,"vertical":5,"blur":20,"spread":0,"color":"rgba(0
+                                                          ,0,0,0.08)"},"padding":{"top":"30","right":"40","bottom":"30","left":"40","un
+                                                          it":"px","isLinked":false}},"elements":[{"elType":"widget","widgetType":"icon
+                                                          ","settings":{"selected_icon":{"value":"fas fa-envelope","library":"fa-solid"
+                                                          },"primary_color":"#d4af37","icon_size":{"size":35,"unit":"px"},"align":"cent
+                                                          er"}},{"elType":"widget","widgetType":"heading","settings":{"title":"Email
+                                                          Us","align":"center","header_size":"h4","title_color":"#0a4d3c","typography_t
+                                                          ypography":"custom","typography_font_size":{"size":18,"unit":"px"},"typograph
+                                                          y_font_weight":"600"}},{"elType":"widget","widgetType":"text-editor","setting
+                                                          s":{"editor":"<p style=\"text-align: center; color: #666;\">info@hajjumrah.pk
+                                                          <br>support@hajjumrah.pk</p>","align":"center"}}]},{"elType":"container","set
+                                                          tings":{"flex_direction":"column","flex_align_items":"center","flex_gap":{"si
+                                                          ze":10,"unit":"px"},"background_background":"classic","background_color":"#ff
+                                                          ffff","border_radius":{"size":10,"unit":"px"},"box_shadow_box_shadow_type":"y
+                                                          es","box_shadow_box_shadow":{"horizontal":0,"vertical":5,"blur":20,"spread":0
+                                                          ,"color":"rgba(0,0,0,0.08)"},"padding":{"top":"30","right":"40","bottom":"30"
+                                                          ,"left":"40","unit":"px","isLinked":false}},"elements":[{"elType":"widget","w
+                                                          idgetType":"icon","settings":{"selected_icon":{"value":"fas
+                                                          fa-map-marker-alt","library":"fa-solid"},"primary_color":"#d4af37","icon_size
+                                                          ":{"size":35,"unit":"px"},"align":"center"}},{"elType":"widget","widgetType":
+                                                          "heading","settings":{"title":"Visit Us","align":"center","header_size":"h4",
+                                                          "title_color":"#0a4d3c","typography_typography":"custom","typography_font_siz
+                                                          e":{"size":18,"unit":"px"},"typography_font_weight":"600"}},{"elType":"widget
+                                                          ","widgetType":"text-editor","settings":{"editor":"<p style=\"text-align:
+                                                          center; color: #666;\">123 Main Boulevard<br>Lahore,
+                                                          Pakistan</p>","align":"center"}}]}]}]}, position: -1)
+  ⎿  {
+         "success": true,
+         "data": {
+     … +331 lines (ctrl+o to expand)
+
+● Now let me add a final CTA footer section.
+
+
+
+
+
+
+
+
+
+
+
+● wpcursor-elementor - elementor_add_section_to_page (MCP)(post_id: 2222, section: {"elType":"container","settings":{"flex_direction":"
+                                                          column","flex_justify_content":"center","flex_align_items":"center","flex_wra
+                                                          p":"nowrap","flex_gap":{"size":25,"unit":"px"},"content_width":"full","backgr
+                                                          ound_background":"gradient","background_color":"#d4af37","background_color_b"
+                                                          :"#c9a227","background_gradient_type":"linear","background_gradient_angle":{"
+                                                          size":135,"unit":"deg"},"padding":{"top":"60","right":"30","bottom":"60","lef
+                                                          t":"30","unit":"px","isLinked":false}},"elements":[{"elType":"widget","widget
+                                                          Type":"heading","settings":{"title":"Ready to Begin Your Sacred Journey?","al
+                                                          ign":"center","title_color":"#0a4d3c","typography_typography":"custom","typog
+                                                          raphy_font_size":{"size":36,"unit":"px"},"typography_font_weight":"700"}},{"e
+                                                          lType":"widget","widgetType":"text-editor","settings":{"editor":"<p
+                                                          style=\"text-align: center; color: #0a4d3c; font-size: 18px;\">Start your
+                                                          visa application today and let us handle the rest</p>","align":"center"}},{"e
+                                                          lType":"widget","widgetType":"button","settings":{"text":"Start Your
+                                                          Application","align":"center","size":"lg","background_color":"#0a4d3c","butto
+                                                          n_text_color":"#ffffff","border_radius":{"size":30,"unit":"px"},"typography_t
+                                                          ypography":"custom","typography_font_weight":"600","button_padding":{"top":"1
+                                                          8","right":"50","bottom":"18","left":"50","unit":"px","isLinked":false}}}]},
+                                                          position: -1)
+  ⎿  {
+         "success": true,
+         "data": {
+     … +98 lines (ctrl+o to expand)
+
+✻ Adding contact section… (esc to interrupt · ctrl+t to hide todos · 2m 51s · ↑ 815 tokens)
+  ⎿  [×] Create hero section with headline and CTA
+     [×] Add services section (Umrah & Hajj packages)
+     [×] Add why choose us section
+     [×] Add process/steps section
+     [ ] Add contact/CTA section
+     [ ] Set page settings for full-width layout
